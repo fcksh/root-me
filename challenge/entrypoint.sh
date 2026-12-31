@@ -1,4 +1,5 @@
 #!/bin/bash
+# Written by Nishant (nishujangra.dev)
 
 set -e
 

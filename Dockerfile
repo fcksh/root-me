@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     findutils \
     gcc \
     iproute2 \
+    libc6-dev \
     less \
     net-tools \
     procps \
@@ -26,9 +27,14 @@ RUN useradd --create-home --shell /bin/bash tony \
     && chmod 755 /opt/root-me
 
 COPY challenge/entrypoint.sh /usr/local/bin/entrypoint.sh
-COPY --chown=root:root challenge/root.txt /root/root.txt
+COPY --chown=root:root --chmod=400 challenge/root.txt /root/root.txt
+COPY challenge/vuln.c /tmp/vuln.c
 
-RUN chmod 755 /usr/local/bin/entrypoint.sh
+RUN gcc -Wall -Wextra -o /usr/local/bin/root-me /tmp/vuln.c \
+    && chown root:root /usr/local/bin/root-me \
+    && chmod 4755 /usr/local/bin/root-me \
+    && rm -f /tmp/vuln.c \
+    && chmod 755 /usr/local/bin/entrypoint.sh
 
 WORKDIR /home/tony
 
