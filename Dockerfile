@@ -25,8 +25,12 @@ RUN useradd --create-home --shell /bin/bash tony \
     && chown root:root /opt/root-me \
     && chmod 755 /opt/root-me
 
+COPY challenge/entrypoint.sh /usr/local/bin/entrypoint.sh
+
+RUN chmod 755 /usr/local/bin/entrypoint.sh
+
 WORKDIR /home/tony
 
 USER tony
 
-CMD ["/bin/bash"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
