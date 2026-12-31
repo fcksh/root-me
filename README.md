@@ -20,7 +20,16 @@ Start with a low-privileged shell and investigate the system to find a path to t
 
 ### Getting started
 
-*Setup instructions coming soon.*
+```bash
+docker compose up -d --build
+docker compose exec root-me bash
+```
+
+When you're done:
+
+```bash
+docker compose down
+```
 
 ### Rules
 
