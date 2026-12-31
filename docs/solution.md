@@ -42,7 +42,7 @@ Look for the custom binary:
 /usr/local/bin/root-me
 ```
 
-I got:
+You will get like:
 
 ```text
 Thu Dec 31 19:41:50 UTC 2026

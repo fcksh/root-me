@@ -6,9 +6,6 @@ build:
 run:
 	docker compose run --rm root-me
 
-shell:
-	docker compose run --rm root-me
-
 stop:
 	docker compose down
 

@@ -34,7 +34,7 @@ docker compose build
 docker compose run --rm root-me
 ```
 
-You should see the Root-Me welcome banner and receive a shell as the `player` user.
+You should see the Root-Me welcome banner and receive a shell as the `tony` user.
 
 Verify your access:
 
